@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}Circulation Report{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold">Circulation Report</h2>
+            <p class="text-muted">Book issue and return statistics.</p>
+        </div>
+
+        <a href="{% url 'reports:home' %}"
+           class="btn btn-outline-secondary">
+            Back to Reports
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Total Loans</p>
+                    <h3>{{ circulation.total_loans }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Issued</p>
+                    <h3>{{ circulation.issued }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Returned</p>
+                    <h3>{{ circulation.returned }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Overdue</p>
+                    <h3>{{ circulation.overdue }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Lost</p>
+                    <h3>{{ circulation.lost }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Branch-wise Circulation</h5>
+
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Branch</th>
+                        <th>Total Issues</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for branch in circulation.branch_circulation %}
+                    <tr>
+                        <td>{{ branch.name }}</td>
+                        <td>{{ branch.total_issues }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            No circulation data available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

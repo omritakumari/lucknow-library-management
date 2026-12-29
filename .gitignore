@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases and backups
+db.sqlite3
+*.sql
+
+# Logs and testing
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/

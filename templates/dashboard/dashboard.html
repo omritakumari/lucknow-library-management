@@ -1,0 +1,357 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Lucknow Library{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Dashboard Overview</h3>
+        <p class="text-muted mb-0">Welcome to Lucknow Public Library Network</p>
+    </div>
+    <span class="badge text-bg-primary p-2">
+        Library Management
+    </span>
+</div>
+
+<!-- Statistics Cards -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Branches</div>
+            <div class="stat-number">{{ statistics.total_branches }}</div>
+            <small class="text-success">Active branches</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Books</div>
+            <div class="stat-number">{{ statistics.total_books }}</div>
+            <small class="text-muted">Unique book titles</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Available Copies</div>
+            <div class="stat-number">{{ statistics.available_copies }}</div>
+            <small class="text-success">Ready to issue</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Issued Copies</div>
+            <div class="stat-number">{{ statistics.issued_copies }}</div>
+            <small class="text-primary">Currently issued</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Members</div>
+            <div class="stat-number">{{ statistics.total_members }}</div>
+            <small class="text-success">Registered members</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Active Memberships</div>
+            <div class="stat-number">{{ statistics.active_memberships }}</div>
+            <small class="text-success">Currently valid</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Active Loans</div>
+            <div class="stat-number">{{ statistics.active_loans }}</div>
+            <small class="text-primary">Books on loan</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Overdue Loans</div>
+            <div class="stat-number">{{ statistics.overdue_loans }}</div>
+            <small class="text-danger">Require attention</small>
+        </div>
+    </div>
+
+</div>
+
+<!-- Branch Statistics -->
+
+<div class="card stat-card mb-4">
+
+    <div class="card-body">
+
+        <h5 class="fw-bold mb-3">Branch Performance</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Branch Name</th>
+                        <th>Total Books</th>
+                        <th>Total Copies</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for branch in branches %}
+                    <tr>
+                        <td class="fw-semibold">{{ branch.name }}</td>
+                        <td>{{ branch.total_books }}</td>
+                        <td>{{ branch.total_copies }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">
+                            No active branches found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Circulation Overview -->
+
+<div class="row g-3">
+
+    <div class="col-12 col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Waiting Reservations</div>
+            <div class="stat-number">{{ statistics.waiting_reservations }}</div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Ready Reservations</div>
+            <div class="stat-number">{{ statistics.ready_reservations }}</div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Unpaid Fines</div>
+            <div class="stat-number">{{ statistics.unpaid_fines }}</div>
+        </div>
+    </div>
+
+</div>
+<!-- Recent Activity -->
+
+<div class="card stat-card mt-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Recent Activity</h5>
+            <span class="badge text-bg-secondary">Latest 10 activities</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Activity Type</th>
+                        <th>Description</th>
+                        <th>Status / Method</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for activity in recent_activity %}
+
+                    <tr>
+                        <td>
+                            <span class="fw-semibold">
+                                {{ activity.type }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ activity.description }}
+                        </td>
+
+                        <td>
+                            <span class="badge text-bg-info">
+                                {{ activity.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ activity.timestamp|date:"d M Y, h:i A" }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            <div class="fw-semibold">No recent activity found.</div>
+                            <small>Book issues, reservations and fine payments will appear here.</small>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Monthly Analytics -->
+
+<div class="mt-4 mb-3">
+    <h4 class="fw-bold">Library Analytics</h4>
+    <p class="text-muted mb-0">
+        Monthly circulation and branch performance insights
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-xl-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Monthly Book Issues</h5>
+                <canvas id="monthlyIssuesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Monthly Fine Collection</h5>
+                <canvas id="monthlyFinesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Branch-wise Circulation</h5>
+                <canvas id="branchCirculationChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{{ monthly_issues|json_script:"monthly-issues-data" }}
+{{ monthly_fines|json_script:"monthly-fines-data" }}
+{{ branch_circulation|json_script:"branch-circulation-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const monthlyIssues = JSON.parse(
+        document.getElementById("monthly-issues-data").textContent
+    );
+
+    const monthlyFines = JSON.parse(
+        document.getElementById("monthly-fines-data").textContent
+    );
+
+    const branchCirculation = JSON.parse(
+        document.getElementById("branch-circulation-data").textContent
+    );
+
+    const monthLabel = (value) => {
+        const date = new Date(value);
+        return date.toLocaleDateString("en-IN", {
+            month: "short",
+            year: "numeric",
+            timeZone: "UTC"
+        });
+    };
+
+    new Chart(document.getElementById("monthlyIssuesChart"), {
+        type: "bar",
+        data: {
+            labels: monthlyIssues.map(item => monthLabel(item.month)),
+            datasets: [{
+                label: "Books Issued",
+                data: monthlyIssues.map(item => item.total_issues),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("monthlyFinesChart"), {
+        type: "line",
+        data: {
+            labels: monthlyFines.map(item => monthLabel(item.month)),
+            datasets: [{
+                label: "Fine Collection (₹)",
+                data: monthlyFines.map(item => Number(item.total_collection)),
+                tension: 0.3,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("branchCirculationChart"), {
+        type: "bar",
+        data: {
+            labels: branchCirculation.map(item => item.name),
+            datasets: [{
+                label: "Total Book Issues",
+                data: branchCirculation.map(item => item.total_issues),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            indexAxis: "y",
+            scales: {
+                x: { beginAtZero: true }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

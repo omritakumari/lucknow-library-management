@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Library Reports{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Library Reports</h2>
+        <p class="text-muted">
+            Overview of library operations and performance.
+        </p>
+    </div>
+
+    <div class="row g-3">
+
+        {% for label, value in overview.items %}
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase">
+                        {{ label|cut:"_" }}
+                    </h6>
+                    <h3 class="fw-bold">{{ value }}</h3>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="row g-3 mt-3">
+
+        <div class="col-md-4">
+            <a href="{% url 'reports:inventory' %}"
+               class="btn btn-outline-primary w-100 py-3">
+                View Inventory Report
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'reports:circulation' %}"
+               class="btn btn-outline-success w-100 py-3">
+                View Circulation Report
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'reports:fines' %}"
+               class="btn btn-outline-danger w-100 py-3">
+                View Fine Report
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

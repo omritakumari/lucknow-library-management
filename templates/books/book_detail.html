@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Details{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Book Details</h2>
+            <p class="text-muted">View book information and inventory.</p>
+        </div>
+
+        <div>
+            <a href="{% url 'books:book_list' %}" class="btn btn-outline-secondary">
+                Back to Books
+            </a>
+
+            <a href="{% url 'books:book_update' book.pk %}" class="btn btn-primary">
+                Edit Book
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold">{{ book.title }}</h3>
+
+            <p class="text-muted mb-3">
+                           </p>
+{{ book.author_ref.name|default:"Unknown Author" }}
+            <hr>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <strong>ISBN</strong>
+                    <p>{{ book.isbn|default:"Not available" }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Category</strong>
+                    <p>{{ book.category.name }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Publisher</strong>
+                    <p>{{ book.publisher|default:"Not available" }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Publication Year</strong>
+                    <p>{{ book.publication_year|default:"Not available" }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Edition</strong>
+                    <p>{{ book.edition|default:"Not available" }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Language</strong>
+                    <p>{{ book.language }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Status</strong>
+                    <p>
+                        {% if book.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Total Copies</strong>
+                    <p>{{ book.total_copies }}</p>
+                </div>
+
+                <div class="col-12">
+                    <strong>Description</strong>
+                    <p>{{ book.description|default:"No description available."|linebreaks }}</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+
+            <h5 class="mb-0">Book Copies</h5>
+
+            <a href="{% url 'books:book_copy_create' book.pk %}" class="btn btn-sm btn-primary">
+                + Add Copy
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Accession Number</th>
+                        <th>Barcode</th>
+                        <th>Branch</th>
+                        <th>Shelf Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for copy in book.copies.all %}
+
+                    <tr>
+                        <td>{{ copy.accession_number }}</td>
+                        <td>{{ copy.barcode }}</td>
+                        <td>{{ copy.branch.name }}</td>
+                        <td>{{ copy.shelf_location|default:"—" }}</td>
+
+                        <td>
+                            {% if copy.status == "AVAILABLE" %}
+                                <span class="badge bg-success">Available</span>
+                            {% elif copy.status == "ISSUED" %}
+                                <span class="badge bg-primary">Issued</span>
+                            {% elif copy.status == "RESERVED" %}
+                                <span class="badge bg-warning text-dark">Reserved</span>
+                            {% elif copy.status == "LOST" %}
+                                <span class="badge bg-danger">Lost</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Damaged</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No copies available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

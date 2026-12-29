@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inventory Report{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold">Inventory Report</h2>
+            <p class="text-muted">Branch-wise book copy availability.</p>
+        </div>
+
+        <a href="{% url 'reports:home' %}"
+           class="btn btn-outline-secondary">
+            Back to Reports
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Branch Code</th>
+                            <th>Branch Name</th>
+                            <th>Total Copies</th>
+                            <th>Available Copies</th>
+                            <th>Issued Copies</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for branch in inventory %}
+                        <tr>
+                            <td>{{ branch.branch_code }}</td>
+                            <td>{{ branch.name }}</td>
+                            <td>{{ branch.total_copies }}</td>
+                            <td>{{ branch.available_copies }}</td>
+                            <td>{{ branch.issued_copies }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No inventory data available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
